@@ -165,3 +165,20 @@ function flipbook_theme_hero_fx() {
         . '<div class="hero-fx__dots">' . implode( '', $dots ) . '</div>'
         . '</div></div>';
 }
+
+/**
+ * /demo/ only groups the demo pages (Flipbook, Ebook, Grid, …) and shows
+ * nothing itself, yet outside links point at it (lieusoft.com's "Try the
+ * live demo"). Send visitors on to the main 3D flipbook demo instead — the
+ * same page the footer's "Live demo" link opens.
+ */
+add_action( 'template_redirect', function () {
+    if ( ! is_page( 'demo' ) || wp_get_post_parent_id( get_queried_object_id() ) ) {
+        return;
+    }
+    $flipbook_theme_demo = get_page_by_path( 'demo/flipbook' );
+    if ( $flipbook_theme_demo ) {
+        wp_safe_redirect( get_permalink( $flipbook_theme_demo ), 301 );
+        exit;
+    }
+} );
