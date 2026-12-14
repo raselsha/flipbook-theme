@@ -380,3 +380,11 @@ add_action( 'init', function () {
     readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
     exit;
 }, 0 );
+
+/**
+ * Google Search Console ownership check for flipbook.lieusoft.com (URL-prefix property).
+ * Keep this tag: removing it un-verifies the property.
+ */
+add_action( 'wp_head', function () {
+    echo '<meta name="google-site-verification" content="9_7KyO5ax8pP64e1it5JRz3eNZWhgSfa-cuUFLfUi6Y" />' . "\n";
+}, 1 );
