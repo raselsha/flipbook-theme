@@ -2,6 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/indexnow.php';
 
 function flipbook_theme_setup() {
     add_theme_support( 'title-tag' );
