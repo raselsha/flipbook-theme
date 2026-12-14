@@ -29,7 +29,6 @@
 
 ## Demos
 
-- [All layouts](https://flipbook.lieusoft.com/demo/)
 - [3D flipbook](https://flipbook.lieusoft.com/demo/flipbook/)
 - [Grid layout](https://flipbook.lieusoft.com/demo/grid/)
 - [E-Book shelf](https://flipbook.lieusoft.com/demo/ebook/)

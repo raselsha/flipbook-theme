@@ -187,6 +187,12 @@ add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
             $found = get_posts( array( 'post_type' => 'page', 'name' => $slug, 'fields' => 'ids', 'posts_per_page' => -1 ) );
             $exclude = array_merge( $exclude, $found );
         }
+        // /demo/ 301-redirects to /demo/flipbook/ (functions.php), so it must not
+        // be listed: Search Console reports listed redirects as "Page with redirect".
+        $demo = get_page_by_path( 'demo' );
+        if ( $demo ) {
+            $exclude[] = $demo->ID;
+        }
         $args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? $args['post__not_in'] : array(), $exclude );
     }
     return $args;

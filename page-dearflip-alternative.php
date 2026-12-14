@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 $flipbook_alt_download = 'https://downloads.wordpress.org/plugin/pdf-embed-viewer.zip';
 $flipbook_alt_wporg    = 'https://wordpress.org/plugins/pdf-embed-viewer/';
 $flipbook_alt_dearflip = 'https://wordpress.org/plugins/3d-flipbook-dflip-lite/';
-$flipbook_alt_demo     = get_page_by_path( 'demo' );
+$flipbook_alt_demo     = get_page_by_path( 'demo/flipbook' );
 $flipbook_alt_demo     = $flipbook_alt_demo ? get_permalink( $flipbook_alt_demo ) : home_url( '/#formats' );
 $flipbook_alt_checked  = 'December 2026';
 
