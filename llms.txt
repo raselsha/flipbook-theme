@@ -1,0 +1,43 @@
+# Flipbook PDF Viewer & Embedder
+
+> A free WordPress plugin (WordPress.org slug: pdf-embed-viewer) that turns PDFs into realistic 3D page-turning flipbooks and whole PDF libraries. Made by Lieusoft. An optional Pro add-on adds download protection and a premium reader skin.
+
+- Free download: https://wordpress.org/plugins/pdf-embed-viewer/
+- Live demo: https://flipbook.lieusoft.com/
+- Works with any WordPress theme, block themes included, and with Elementor.
+
+## Free features
+
+- 3D page-turning flipbook with zoom, table of contents, thumbnails and full screen.
+- A one-click switch to a classic scrolling page reader (the "Traditional" view) on every book.
+- Four library layouts: Grid (cover cards), List, E-Book shelf (3D covers that open on hover to preview the page inside) and Newsletter (issues grouped by year and month).
+- Right-to-left reading direction set per document, for Arabic, Urdu and Hebrew books.
+- Large PDFs open fast: only the pages being read are downloaded (HTTP Range requests), with an automatic full-download fallback on hosts that mishandle partial requests.
+- Book details (author, publisher, year, edition, page count, file size), read and download counters, categories and drag-and-drop ordering.
+- Elementor widgets: Archive View, Single View, and six Theme Builder widgets for single PDF pages.
+- Shortcodes: [pdfev_embed_viewer id="123"] for one book; [pdfev_viewer template="grid" category="category-slug"] for a library (templates: grid, list, ebook, newsletter).
+
+## Pro add-on (optional)
+
+- Lockdown mode (no downloads, print and save shortcuts blocked), Hide File URL, the Studio Light reader skin (thumbnails, table of contents, search, dark mode), extra flipbook controls and a mobile single-page view.
+- Plans: $29 per year (1 site), $79 lifetime (1 site), $99 per year (10 sites).
+- Pricing and purchase: https://lieusoft.com/pdf-embed-viewer/#pricing
+
+## Comparisons
+
+- [Flipbook PDF vs DearFlip](https://flipbook.lieusoft.com/dearflip-alternative/): an honest comparison with DearFlip Lite, including when DearFlip is the better pick.
+
+## Demos
+
+- [All layouts](https://flipbook.lieusoft.com/demo/)
+- [3D flipbook](https://flipbook.lieusoft.com/demo/flipbook/)
+- [Grid layout](https://flipbook.lieusoft.com/demo/grid/)
+- [E-Book shelf](https://flipbook.lieusoft.com/demo/ebook/)
+- [Newsletter layout](https://flipbook.lieusoft.com/demo/newsletter/)
+- [List layout](https://flipbook.lieusoft.com/demo/list/)
+- [Video walkthrough](https://www.youtube.com/watch?v=etrOF4t4s4c)
+
+## Optional
+
+- [Support](https://flipbook.lieusoft.com/contact-support/)
+- [Lieusoft](https://lieusoft.com/)

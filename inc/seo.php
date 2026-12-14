@@ -61,6 +61,7 @@ function flipbook_theme_page_descriptions() {
         'newsletter'      => 'Live newsletter layout demo — publish PDF issues by year and month with the Flipbook PDF WordPress plugin.',
         'ebook'           => 'Live ebook shelf demo — 3D book covers that open on hover to preview the next page, built with Flipbook PDF.',
         'contact-support' => 'Get help with the Flipbook PDF WordPress plugin on WhatsApp, and watch the video guide on how to use it.',
+        'dearflip-alternative' => 'A free DearFlip alternative for WordPress: 3D PDF flipbooks plus Grid, List, E-Book and Newsletter layouts, book details, counters and Elementor widgets.',
     );
 }
 
@@ -134,6 +135,7 @@ add_filter( 'document_title_parts', function ( $parts ) {
             'newsletter'      => 'Newsletter Layout Demo — PDF Issues by Year',
             'ebook'           => 'Ebook Shelf Demo — 3D Book Covers',
             'contact-support' => 'Support on WhatsApp',
+            'dearflip-alternative' => 'DearFlip Alternative — Free PDF Flipbook Library Plugin',
         );
         $slug = get_post_field( 'post_name', get_queried_object_id() );
         if ( isset( $titles[ $slug ] ) ) {
@@ -357,3 +359,24 @@ function flipbook_theme_schema_graph( $desc, $url, $img ) {
     $graph[] = array( '@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => $list );
     return $graph;
 }
+
+/* ------------------------------------------------------------------ llms.txt */
+
+// /llms.txt: a short plain-text guide to this site for AI assistants
+// (llmstxt.org). The text lives in the theme (llms.txt) so it is versioned
+// with the pages it describes; WordPress's rewrite sends the missing file here.
+add_action( 'init', function () {
+    $path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+    if ( '/llms.txt' !== $path ) {
+        return;
+    }
+    $file = get_template_directory() . '/llms.txt';
+    if ( ! is_readable( $file ) ) {
+        return;
+    }
+    status_header( 200 );
+    header( 'Content-Type: text/plain; charset=utf-8' );
+    header( 'X-Robots-Tag: noindex' );
+    readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+    exit;
+}, 0 );
