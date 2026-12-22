@@ -175,15 +175,52 @@ $page_html = function ( $n, $is_rtl, $doc ) use ( $cover ) {
     }
 };
 
-/** The plugin's settings page around one section ($nav = active item). */
-$settings_shell = function ( $nav, $inner ) use ( $admin_menu ) {
+/**
+ * The plugin's settings page around one section ($nav = active item), drawn
+ * after the real one: header with version, tabs, and the section menu (the
+ * free plugin's sections plus Pro's, with the PRO badges a free site shows).
+ */
+$set_ico = array(
+    'archive'  => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    'elementor'=> '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 10h16M10 10v10"/>',
+    'display'  => '<path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/>',
+    'metadata' => '<path d="M6 4h11a1 1 0 0 1 1 1v15H7.5A1.5 1.5 0 0 1 6 18.5z"/><path d="M6 18.5A1.5 1.5 0 0 1 7.5 17H18"/>',
+    'colors'   => '<path d="M15 4l5 5-7.5 7.5-5-5z"/><path d="M7.5 11.5L4 15a2.5 2.5 0 0 0 3.5 3.5l1.5-1.5"/>',
+    'protect'  => '<path d="M12 3l7 3v5c0 4.4-2.9 8.1-7 10-4.1-1.9-7-5.6-7-10V6z"/>',
+    'flipbook' => '<path d="M3.5 5.5H10a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H3.5z"/><path d="M20.5 5.5H14a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h6.5z"/>',
+    'license'  => '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M15.5 7.5l2 2M13.5 9.5l2 2"/>',
+    'demo'     => '<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+    'gear'     => '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    'code'     => '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/>',
+    'help'     => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l4 4M14.4 14.4l4 4M18.4 5.6l-4 4M9.6 14.4l-4 4"/>',
+    'doc'      => '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/>',
+    'check'    => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+);
+$set_svg = function ( $name ) use ( $set_ico ) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' . $set_ico[ $name ] . '</svg>';
+};
+$set_version = defined( 'PDFEV_Const_VERSION' ) ? PDFEV_Const_VERSION : '1.6.2';
+$settings_shell = function ( $nav, $inner ) use ( $admin_menu, $set_svg, $set_version ) {
     $items = array(
-        'archive' => array( 'Archive Page', false ), 'display' => array( 'Display &amp; Behavior', false ), 'colors' => array( 'Brand Colors', false ),
-        'protect' => array( 'PDF URL Protection', true ), 'flipbook' => array( 'Flipbook', true ), 'license' => array( 'Manage License', true ),
+        'archive'  => array( 'Archive Page', false ),
+        'elementor'=> array( 'Elementor', false ),
+        'display'  => array( 'Display &amp; Behavior', false ),
+        'metadata' => array( 'Book Details', false ),
+        'colors'   => array( 'Brand Colors', false ),
+        'protect'  => array( 'PDF URL Protection', true ),
+        'flipbook' => array( 'Flipbook', true ),
+        'license'  => array( 'Manage License', false ),
+        'demo'     => array( 'Demo Content', false ),
     );
-    $out = $admin_menu( 'settings' ) . '<div class="tour-wpmain"><div class="tour-sethead"><span class="tour-seticon">▤</span><b>PDF Embed Viewer</b><span class="tour-ver">v1.5.7</span><span class="tour-btn">Save Changes</span></div><div class="tour-setbody"><div class="tour-setnav">';
+    $out = $admin_menu( 'settings' ) . '<div class="tour-wpmain tour-wpmain--settings">'
+        . '<div class="tour-sethead"><span class="tour-seticon">' . $set_svg( 'doc' ) . '</span>'
+        . '<span class="tour-sethead__text"><b>PDF Embed Viewer <span class="tour-ver">v' . esc_html( $set_version ) . '</span></b>'
+        . '<small>Configure your flipbook viewer, shortcodes, and display options.</small></span>'
+        . '<span class="tour-btn">' . $set_svg( 'check' ) . 'Save Changes</span></div>'
+        . '<div class="tour-settabs"><span class="is-active">' . $set_svg( 'gear' ) . 'General Settings</span><span>' . $set_svg( 'code' ) . 'Shortcode</span><span>' . $set_svg( 'help' ) . 'Support</span></div>'
+        . '<div class="tour-setbody"><div class="tour-setnav">';
     foreach ( $items as $key => $item ) {
-        $out .= '<span' . ( $key === $nav ? ' class="is-active"' : '' ) . '>' . $item[0] . ( $item[1] ? ' <em class="tour-pro">PRO</em>' : '' ) . '</span>';
+        $out .= '<span' . ( $key === $nav ? ' class="is-active"' : '' ) . '>' . $set_svg( $key ) . $item[0] . ( $item[1] ? ' <em class="tour-pro">PRO</em>' : '' ) . '</span>';
     }
     return $out . '</div><div class="tour-setmain">' . $inner . '</div></div></div>';
 };
@@ -375,20 +412,36 @@ $book = function ( $doc, $is_rtl ) use ( $page_html, $pages, $page_img, $svg, $r
         ?>
       </section>
 
-      <!-- Pro: Flipbook viewer options -->
+      <!-- Pro: Flipbook viewer options (pdf-embed-viewer-pro/classes/settings-hooks.php) -->
       <section class="tour-screen tour-admin" data-screen="pro-viewer">
         <?php
-        $toggles = array( 'Page-flip sound' => 1, 'Autoplay' => 0, 'Print' => 1, 'Full screen' => 1, 'Download' => 1, 'Share' => 1 );
-        $t_html  = '';
-        foreach ( $toggles as $label => $on ) {
-            $t_html .= '<span class="tour-toggle' . ( $on ? ' is-on' : '' ) . '" data-toggle="' . esc_attr( strtolower( strtok( $label, ' -' ) ) ) . '"><i></i>' . esc_html( $label ) . '</span>';
+        $toggles = array(
+            'sound'      => array( 'Page-Flip Sound', 'Play a sound effect when a page is turned.', 1 ),
+            'autoplay'   => array( 'Autoplay', 'Turn pages automatically when the book opens. Visitors get a toolbar button to pause and resume.', 0 ),
+            'print'      => array( 'Show Print Button', 'Let visitors print the document from the viewer toolbar.', 1 ),
+            'fullscreen' => array( 'Show Full Screen Button', 'Let visitors open the viewer in full screen.', 1 ),
+            'toc'        => array( 'Show Table of Contents', 'Show the bookmarks/thumbnails/search panel.', 1 ),
+            'share'      => array( 'Show Share Button', 'Let visitors share a link to the document.', 1 ),
+            'download'   => array( 'Show Download Button', 'Let visitors download the PDF from the viewer toolbar.', 1 ),
+        );
+        $t_html = '';
+        foreach ( $toggles as $key => $t ) {
+            $t_html .= '<span class="tour-toggle tour-toggle--row' . ( $t[2] ? ' is-on' : '' ) . '" data-toggle="' . esc_attr( $key ) . '"><span><b>' . esc_html( $t[0] ) . '</b><small>' . esc_html( $t[1] ) . '</small></span><i></i></span>';
         }
-        echo $settings_shell( 'flipbook', '<b>Flipbook</b><small>Fine-tune how the 3D flipbook viewer looks and behaves.</small>'
+        $fields = array(
+            array( 'Autoplay Interval (ms)', 'Time between automatic page turns, in milliseconds.', '<span class="tour-input">5000</span>' ),
+            array( 'Page Mode', 'Show one page at a time, or a two-page spread.', '<span class="tour-select">Two-Page Spread</span>' ),
+            array( 'Book Style', 'The overall shape/physics preset for the flipbook.', '<span class="tour-select">Volume</span>' ),
+            array( 'Theme / Skin', 'Toolbar color scheme and layout.', '<span class="tour-select" data-skin data-skin-to="Premium — Studio Light (Pro exclusive)">Dark, Compact Toolbar</span>' ),
+        );
+        $f_html = '';
+        foreach ( $fields as $f ) {
+            $f_html .= '<div class="tour-frow"><span><b>' . esc_html( $f[0] ) . '</b><small>' . esc_html( $f[1] ) . '</small></span>' . $f[2] . '</div>';
+        }
+        echo $settings_shell( 'flipbook', '<div class="tour-sechead"><b>Flipbook</b><small>Fine-tune how the 3D flipbook viewer looks and behaves.</small></div>'
             . '<div class="tour-viewer" data-tour-target="viewer">'
-            . '<div class="tour-toggles">' . $t_html . '</div>'
-            . '<div class="tour-field"><span>Theme / Skin</span><span class="tour-select" data-skin data-skin-to="Premium — Studio Light">Dark, Compact Toolbar</span></div>'
-            . '<div class="tour-field"><span>Page Mode</span><span class="tour-seg"><i>Single Page</i><i class="is-sel">Two-Page Spread</i></span></div>'
-            . '<div class="tour-field"><span>Book Style</span><span class="tour-select">Volume</span></div>'
+            . '<div class="tour-tgrid">' . $t_html . '</div>'
+            . '<div class="tour-frows">' . $f_html . '</div>'
             . '</div>' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
         ?>
       </section>
