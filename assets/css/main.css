@@ -454,11 +454,93 @@ code{font-family:var(--font-mono);font-size:0.88em;}
    .pdfev-3dbook-container in pdf-embed-viewer's frontend.css) inside this
    narrower showcase card only. !important: equal specificity to the
    plugin's rule, and enqueue order between theme and plugin isn't
-   guaranteed. */
-.live-demo-body .pdfev-3dbook-container{padding-top:min(75%, 85vh) !important;}
+   guaranteed. 768px and up only: below that the Pro add-on's phone stage
+   (one page in a tall portrait box, its own inline style) takes over, as
+   on every PDF page. This rule used to win there too, which left the
+   single page small in a short landscape box on phones. */
+@media (min-width:768px){
+  .live-demo-body .pdfev-3dbook-container{padding-top:min(75%, 85vh) !important;}
+}
+@media (max-width:767px){
+  .live-demo-caption{display:none;} /* it says "double-spread view" */
+}
 @media (max-width:640px){
   .live-demo-body{padding:10px 10px 6px;}
-  .live-demo-caption{display:none;}
+}
+
+/* ===== On a phone — a live flipbook in a phone-sized frame (Pro) =====
+   The screen is an iframe whose own viewport is phone-sized (see
+   flipbook_theme_is_phone_preview() in functions.php), so the plugin draws
+   its real phone layout inside. Its width follows the frame: 358px here,
+   less on small screens, where the plugin simply sees a smaller phone. */
+.phone-demo-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:72px;align-items:center;
+  max-width:1060px;margin-inline:auto;
+}
+.phone-demo-copy h2{margin-top:14px;text-wrap:balance;}
+/* Keeps the break after the comma ("…at a time, / full width."), not
+   inside the first half; balance alone split it "at a / time". */
+@media (min-width:480px){.phone-demo-nowrap{white-space:nowrap;}}
+.phone-demo-copy .lede{margin-top:16px;}
+.phone-demo-list{display:flex;flex-direction:column;gap:12px;margin-top:26px;max-width:52ch;font-size:1rem;line-height:1.5;color:var(--ink-2);}
+.phone-demo-list li{position:relative;padding-left:28px;}
+.phone-demo-list li::before{content:"✓";position:absolute;left:2px;top:0;font-weight:700;color:var(--accent-text);}
+.phone-demo-pro{
+  display:flex;gap:12px;align-items:baseline;max-width:52ch;margin-top:28px;padding-top:20px;
+  border-top:1px solid var(--rule-soft);font-size:0.95rem;line-height:1.55;color:var(--ink-2);
+}
+.phone-demo-pro a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px;}
+.phone-demo-pro a:hover{color:var(--accent);}
+
+.phone-demo-device{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:18px;margin:0;}
+/* A soft accent glow behind the phone. */
+.phone-demo-device::before{
+  content:"";position:absolute;z-index:-1;inset:6% -18% 12%;
+  background:radial-gradient(closest-side, rgba(var(--accent-rgb),.16), rgba(var(--accent-rgb),0));
+}
+.phone{
+  position:relative;width:min(380px,100%);padding:11px;border-radius:56px;
+  background:linear-gradient(150deg,#34313c 0%,#121116 38%,#0c0b0f 100%);
+  box-shadow:
+    inset 0 0 0 1.5px #403d48,
+    0 0 0 1px rgba(0,0,0,.35),
+    0 60px 110px -44px rgba(var(--ink-rgb),.6),
+    0 26px 44px -26px rgba(var(--ink-rgb),.4);
+}
+/* Side buttons: volume (two, via the shadow) on the left, power on the right. */
+.phone::before,.phone::after{content:"";position:absolute;width:3px;background:#2b2931;}
+.phone::before{left:-3px;top:132px;height:58px;border-radius:2px 0 0 2px;box-shadow:0 74px 0 #2b2931;}
+.phone::after{right:-3px;top:176px;height:92px;border-radius:0 2px 2px 0;}
+.phone-screen{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  aspect-ratio:358/776;border-radius:46px;background:#fff;
+}
+.phone-status{
+  position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;
+  height:48px;padding:6px 28px 0 36px;font-size:15px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);
+}
+.phone-island{position:absolute;top:12px;left:50%;width:98px;height:29px;margin-left:-49px;border-radius:20px;background:#0b0a0e;}
+.phone-icons{display:flex;align-items:center;gap:5px;}
+.phone-icons svg{display:block;height:11px;width:auto;fill:currentColor;}
+.phone-icons svg:last-child{height:12px;}
+.phone-url{
+  flex:none;display:flex;align-items:center;justify-content:center;gap:6px;height:34px;margin:2px 12px 2px;
+  border-radius:12px;background:#f2f0f5;font-size:13px;color:var(--ink-2);
+}
+.phone-url svg{width:10px;height:12px;fill:currentColor;opacity:.7;}
+.phone-frame{display:block;flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff;}
+/* The home indicator, under the page like on a real phone. */
+.phone-home{flex:none;height:22px;position:relative;}
+.phone-home::after{content:"";position:absolute;left:50%;bottom:8px;width:120px;height:5px;margin-left:-60px;border-radius:3px;background:var(--ink);opacity:.85;}
+.phone-demo-caption{font-family:var(--font-mono);font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);}
+
+@media (max-width:900px){
+  .phone-demo-grid{grid-template-columns:minmax(0,1fr);gap:48px;}
+}
+@media (max-width:420px){
+  .phone{padding:9px;border-radius:48px;}
+  .phone-screen{border-radius:40px;}
+  .phone-status{padding:4px 22px 0 28px;}
 }
 
 /* ===== Maker's note ===== */

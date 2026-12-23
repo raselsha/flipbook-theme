@@ -19,6 +19,11 @@ add_action( 'after_setup_theme', 'flipbook_theme_setup' );
 function flipbook_theme_assets() {
     $ver = wp_get_theme()->get( 'Version' );
     wp_enqueue_style( 'flipbook-fonts', get_template_directory_uri() . '/assets/css/fonts.css', array(), $ver );
+    if ( flipbook_theme_is_phone_preview() ) {
+        // Just the fonts: the phone preview page draws its own few styles
+        // (template/phone-preview.php), and the plugin brings its own.
+        return;
+    }
     wp_enqueue_style( 'flipbook-main', get_template_directory_uri() . '/assets/css/main.css', array( 'flipbook-fonts' ), $ver );
     wp_enqueue_script( 'flipbook-main', get_template_directory_uri() . '/assets/js/main.js', array(), $ver, true );
     if ( is_front_page() ) {
@@ -181,5 +186,37 @@ add_action( 'template_redirect', function () {
     if ( $flipbook_theme_demo ) {
         wp_safe_redirect( get_permalink( $flipbook_theme_demo ), 301 );
         exit;
+    }
+} );
+
+/**
+ * Phone preview. The home page's "On a phone" section (front-page.php) shows
+ * a live flipbook in an iframe the size of a phone screen; this is the page
+ * inside it: the home URL with ?phone-preview=1, drawn by
+ * template/phone-preview.php. It holds one embed and nothing else.
+ *
+ * Inside the frame the viewport is phone-sized, so the plugin and its Pro
+ * add-on behave exactly as on a real phone: single-page view, the tall
+ * phone stage, the compact toolbar. Nothing is restyled to fake it.
+ *
+ * It is not a page of its own, so it stays out of search results
+ * (flipbook_theme_is_noindexed() in inc/seo.php).
+ */
+function flipbook_theme_is_phone_preview() {
+    return isset( $_GET['phone-preview'] ) && is_front_page(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view switch, nothing is saved
+}
+
+add_filter( 'template_include', function ( $template ) {
+    return flipbook_theme_is_phone_preview() ? get_template_directory() . '/template/phone-preview.php' : $template;
+} );
+
+/*
+ * No admin bar inside the frame for signed-in editors. Hooked on `wp`: after
+ * the main query, which is_front_page() reads, and before core sets the bar
+ * up on template_redirect.
+ */
+add_action( 'wp', function () {
+    if ( flipbook_theme_is_phone_preview() ) {
+        add_filter( 'show_admin_bar', '__return_false' );
     }
 } );

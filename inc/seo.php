@@ -45,6 +45,10 @@ function flipbook_theme_is_noindexed() {
     if ( is_singular( 'post' ) || is_category() || is_tag() || is_author() || is_date() ) {
         return true;
     }
+    // The page inside the home page's phone preview frame (functions.php).
+    if ( flipbook_theme_is_phone_preview() ) {
+        return true;
+    }
     if ( ! is_page() ) {
         return false;
     }

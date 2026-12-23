@@ -82,6 +82,49 @@ $contact_url  = 'https://wa.me/8801521255463?text=' . rawurlencode( 'Hi, I need 
   </div>
 </section>
 
+<!-- ===== On a phone — the same plugin in a phone-sized frame (Pro) =====
+     The iframe opens the home URL with ?phone-preview=1 (functions.php,
+     template/phone-preview.php). Its viewport is phone-sized, so what shows
+     is the real phone layout, not a picture of it. loading="lazy": the
+     second flipbook only loads once the section is close. -->
+<section class="section phone-demo" id="phone-view">
+  <div class="phone-demo-grid">
+    <div class="phone-demo-copy reveal">
+      <div class="eyebrow">[ On a phone ]</div>
+      <h2><span class="phone-demo-nowrap">One page at a time,</span> <span class="serif-i">full width.</span></h2>
+      <p class="lede">On phones the flipbook opens one page at a time, centred in a tall reading stage with the toolbar underneath. Every turn flips a single page. The phone here is live — turn its pages.</p>
+      <ul class="phone-demo-list">
+        <li>Switches on by itself below 768px wide. Nothing to set up.</li>
+        <li>Keeps following the screen: make the window narrower or wider and the book changes between one page and the two-page spread.</li>
+        <li>Want one page on every screen? Set Page Mode to Single Page.</li>
+      </ul>
+      <p class="phone-demo-pro"><span class="mode-tag mode-tag--pro">Pro</span><span>Single-page view comes with <a href="#pricing">Flipbook PDF Pro</a>. The free plugin shows the two-page spread on every screen.</span></p>
+    </div>
+    <figure class="phone-demo-device reveal">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status" aria-hidden="true">
+            <span class="phone-time">9:41</span>
+            <span class="phone-island"></span>
+            <span class="phone-icons">
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 2.3c2.4 0 4.6.9 6.3 2.5l1.3-1.3A10.7 10.7 0 0 0 8 .4 10.7 10.7 0 0 0 .4 3.5l1.3 1.3A8.9 8.9 0 0 1 8 2.3Zm0 3.6c1.4 0 2.7.5 3.7 1.4L13 6a7.3 7.3 0 0 0-5-2 7.3 7.3 0 0 0-5 2l1.3 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.1.2-1.4.6L8 11.6l1.4-1.6c-.3-.4-.8-.6-1.4-.6Z"/></svg>
+              <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><path d="M24 4.2v3.6c.8-.3 1.3-1 1.3-1.8S24.8 4.5 24 4.2Z" opacity=".45"/></svg>
+            </span>
+          </div>
+          <div class="phone-url" aria-hidden="true">
+            <svg viewBox="0 0 12 14"><path d="M3.2 6.2V4.6a2.8 2.8 0 0 1 5.6 0v1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.4" y="6" width="9.2" height="7.2" rx="1.8"/></svg>
+            yoursite.com
+          </div>
+          <iframe class="phone-frame" src="<?php echo esc_url( home_url( '/?phone-preview=1' ) ); ?>" loading="lazy" title="Live flipbook in a phone-sized window, single-page view"></iframe>
+          <div class="phone-home" aria-hidden="true"></div>
+        </div>
+      </div>
+      <figcaption class="phone-demo-caption">Live · tap the arrows or drag a page</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ===== Maker's note ===== -->
 <section class="section note-section">
   <div class="eyebrow eyebrow--center">—— A note from the maker</div>
